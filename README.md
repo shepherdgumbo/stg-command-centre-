@@ -30,7 +30,7 @@ A mobile-friendly operations dashboard for six workstreams: **ZesaTracker**, **Z
 
 The sync workflow runs twice daily at **06:00 and 18:00 UTC** (08:00 and 20:00 Zimbabwe time), and can be started manually. It updates `data/status.json` and `data/auto-tasks.json`.
 
-Public GitHub repositories can be checked without a personal token. The private repositories for ZesaTracker, Zim Price Watch and STG Business Manager need one fine-grained, read-only GitHub token in the Command Centre repository's Actions secrets under the name `GH_READ_TOKEN` to inspect their Actions runs. Grant it read-only access to Actions and repository metadata for those three repositories only. Do not place a token in website files, task data, or browser storage. Do not place a token in website files, task data, or browser storage. Without that secret, the dashboard still checks the public websites and repositories and reports that private-repository access is missing.
+The static GitHub Actions sync can inspect public repositories without a personal token. It cannot read Actions run details from the private ZesaTracker, Zim Price Watch and STG Business Manager repositories unless a fine-grained, read-only `GH_READ_TOKEN` secret is configured. This is optional: the connected **STG Project Operations Manager** checks those private repositories directly through the authorised GitHub connection and includes them in its daily consolidated report. The website never stores GitHub tokens.
 
 The monitoring job checks HTTP responses and the latest available repository workflow across the configured workstreams. A responding URL is not proof that every feature works. Workflow data can also be stale if a scheduled sync has not run recently.
 
