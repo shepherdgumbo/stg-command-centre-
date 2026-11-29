@@ -1,23 +1,4 @@
 {
-  "updatedAt": "2026-11-29T08:38:17.089Z",
-  "tasks": [
-    {
-      "id": "repo-access-shepherdgumbo/zesatracker",
-      "tag": "GitHub",
-      "title": "Add read-only GitHub access for the private ZesaTracker repository",
-      "link": "https://github.com/shepherdgumbo/stg-command-centre-/settings/secrets/actions"
-    },
-    {
-      "id": "repo-access-shepherdgumbo/zim-price-watch",
-      "tag": "GitHub",
-      "title": "Add read-only GitHub access for the private Zim Price Watch repository",
-      "link": "https://github.com/shepherdgumbo/stg-command-centre-/settings/secrets/actions"
-    },
-    {
-      "id": "repo-access-shepherdgumbo/stg-business-manager",
-      "tag": "GitHub",
-      "title": "Add read-only GitHub access for the private STG Business Manager repository",
-      "link": "https://github.com/shepherdgumbo/stg-command-centre-/settings/secrets/actions"
-    }
-  ]
+  "updatedAt": "2026-11-29T08:43:03.617Z",
+  "tasks": []
 }
