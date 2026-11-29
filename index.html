@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
 <title>STG Command Centre · Projects</title>
-<meta name="description" content="One mobile-friendly workspace for ZesaTracker, ZimMarket and STG Command Centre operations.">
+<meta name="description" content="One mobile-friendly operations dashboard for six STG apps and workstreams.">
 <meta name="application-name" content="STG Command Centre">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -40,48 +40,56 @@
 <div class="wrap" id="home">
 <header class="top">
  <div class="brand"><div class="logo">STG</div><div><div class="eyebrow">Project operations</div><h1>Command Centre</h1><div class="date" id="today"></div></div></div>
- <div class="pill">THREE PROJECTS · MOBILE WORKSPACE</div>
+ <div class="pill">SIX WORKSTREAMS · MOBILE WORKSPACE</div>
 </header>
 <section class="hero">
- <div><h2>Build. Publish. Grow.</h2><p>Your focused workspace for monitoring ZesaTracker, ZimMarket and this Command Centre.</p></div>
+ <div><h2>Build. Publish. Grow.</h2><p>Your central workspace for ZesaTracker, ZimMarket, Zim Price Watch, STG Business Manager, BrandBoost and the Command Centre.</p></div>
  <div class="actions"><button class="btn" id="installButton" type="button" hidden onclick="installApp()">Install app</button><button class="btn" onclick="exportData()">Export backup</button><button class="btn" onclick="document.getElementById('backupInput').click()">Import backup</button><input id="backupInput" type="file" accept="application/json,.json" hidden onchange="importData(event)"><button class="btn primary" onclick="document.getElementById('tasks').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>document.getElementById('taskInput').focus(),250);document.getElementById('taskFeedback').textContent='Choose a project, describe the task and tap Add task to save it.'">+ Add task</button></div>
 </section>
 <div class="grid">
  <section class="card span-12 daily-run" id="dailyRun" aria-label="Three-project operating run">
-  <div class="cardhead"><div><h3>Three-project operating run</h3><div class="sub">Review each project and its key journeys in this order.</div></div><span class="status manual">Verify manually</span></div>
+  <div class="cardhead"><div><h3>Six-workstream operating run</h3><div class="sub">Monitor every app, deployment and release gate from one place.</div></div><span class="status manual">Verify manually</span></div>
   <div class="run-grid">
    <article class="run-item"><div class="run-top"><span class="run-number">01</span><strong>Confirm this Command Centre is published</strong></div><p>Check the dashboard and its latest publishing run after changes.</p><div class="run-links"><a href="https://shepherdgumbo.github.io/stg-command-centre-/" target="_blank" rel="noopener">Open dashboard ↗</a><a href="https://github.com/shepherdgumbo/stg-command-centre-/actions" target="_blank" rel="noopener">View publishing runs ↗</a></div></article>
    <article class="run-item"><div class="run-top"><span class="run-number">02</span><strong>Test ZesaTracker web and Android</strong></div><p>Check the solar planner, assistant mode label, official ZETDC links and safe fault-report flow. Reports are user-submitted, not official outage confirmations.</p><div class="run-links"><a href="https://zesatracker.vercel.app/" target="_blank" rel="noopener">Open ZesaTracker ↗</a><a href="https://github.com/shepherdgumbo/zesatracker/actions/workflows/build-zesatracker-android-apk.yml" target="_blank" rel="noopener">Android build ↗</a></div></article>
    <article class="run-item"><div class="run-top"><span class="run-number">03</span><strong>Test ZimMarket web and Android</strong></div><p>Check registration, sign-in, approved listings, seller submission and buyer order requests on the installed app. Do not treat a successful build as proof of Firebase authentication.</p><div class="run-links"><a href="https://zimmarket-expo.vercel.app/" target="_blank" rel="noopener">Open ZimMarket ↗</a><a href="https://github.com/shepherdgumbo/Shepherd-/actions/workflows/build-android-apk.yml" target="_blank" rel="noopener">Android build ↗</a></div></article>
    <article class="run-item"><div class="run-top"><span class="run-number">04</span><strong>Review release and security gates</strong></div><p>Check production deploys and CI results. ZimMarket Firebase rules still require comparison with live rules before a safe production rules deployment.</p><div class="run-links"><a href="https://vercel.com/stg8/zimmarket-expo" target="_blank" rel="noopener">ZimMarket deploys ↗</a><a href="https://vercel.com/stg8/zesatracker" target="_blank" rel="noopener">ZesaTracker deploys ↗</a></div></article>
+   <article class="run-item"><div class="run-top"><span class="run-number">05</span><strong>Advance Zim Price Watch</strong></div><p>Test product discovery and WhatsApp sharing. Treat search snippets and price mentions as unverified leads, not confirmed seller quotes or stock.</p><div class="run-links"><a href="https://zim-price-watch.vercel.app/" target="_blank" rel="noopener">Open Price Watch ↗</a><a href="https://github.com/shepherdgumbo/zim-price-watch/actions" target="_blank" rel="noopener">Build checks ↗</a></div></article>
+   <article class="run-item"><div class="run-top"><span class="run-number">06</span><strong>Finish STG Business Manager</strong></div><p>The website is deployed, but its separate Firebase project is not configured. Do not enter real business data until authentication, Firestore rules and backups are verified.</p><div class="run-links"><a href="https://stg-business-manager.vercel.app/" target="_blank" rel="noopener">Open Business Manager ↗</a><a href="https://github.com/shepherdgumbo/stg-business-manager/actions" target="_blank" rel="noopener">Build checks ↗</a></div></article>
+   <article class="run-item"><div class="run-top"><span class="run-number">07</span><strong>Run BrandBoost prospecting</strong></div><p>Use the Lead Desk to track real Harare businesses, respectful Messenger and WhatsApp follow-ups, and backups. Never invent prospects or automate unsolicited messages.</p><div class="run-links"><a href="https://shepherdgumbo.github.io/stg-command-centre-/brandboost-lead-desk/" target="_blank" rel="noopener">Open Lead Desk ↗</a><a href="https://github.com/shepherdgumbo/stg-command-centre-/tree/main/brandboost-lead-desk" target="_blank" rel="noopener">Source files ↗</a></div></article>
   </div>
   <p class="run-note">Automated HTTP checks and build results do not replace real-device, account, seller/admin or feature testing.</p>
  </section>
 
- <section class="card span-6"><div class="cardhead"><h3>Project tasks</h3><span class="status neutral">Tasks</span></div><div class="metric" id="openCount">0</div><div class="sub">open tasks across all three projects</div><div class="meter"><span id="taskMeter"></span></div><div class="metricrow"><span id="doneText">0 completed</span><span id="progressText">0%</span></div></section>
- <section class="card span-6"><div class="cardhead"><h3>Three production projects</h3><span class="status neutral">Live link</span></div><div class="metric" style="font-size:21px">Website</div><div class="sub">ZesaTracker · ZimMarket · Command Centre</div><a class="smallbtn" href="https://zimmarket-expo.vercel.app/" target="_blank" rel="noopener">Open ZimMarket ↗</a></section>
+ <section class="card span-6"><div class="cardhead"><h3>Project tasks</h3><span class="status neutral">Tasks</span></div><div class="metric" id="openCount">0</div><div class="sub">open tasks across six workstreams</div><div class="meter"><span id="taskMeter"></span></div><div class="metricrow"><span id="doneText">0 completed</span><span id="progressText">0%</span></div></section>
+ <section class="card span-6"><div class="cardhead"><h3>Six app workstreams</h3><span class="status neutral">Portfolio</span></div><div class="metric" style="font-size:21px">6</div><div class="sub">ZesaTracker · ZimMarket · Zim Price Watch · Business Manager · BrandBoost · Command Centre</div><a class="smallbtn" href="https://stg-business-manager.vercel.app/" target="_blank" rel="noopener">Open Business Manager ↗</a></section>
  <section class="card span-7" id="tasks"><div class="cardhead"><div><h3>Outstanding tasks</h3><div class="sub">Saved on this device. Tick tasks off as you finish them.</div></div><button class="smallbtn" onclick="clearCompleted()">Clear completed</button></div>
- <form class="taskform" id="taskForm" novalidate><input class="field" id="taskInput" placeholder="Describe a project task" maxlength="180"><select class="field" id="taskProject" aria-label="Task project"><option>ZesaTracker</option><option>ZimMarket</option><option>Command Centre</option></select><button class="btn primary" type="submit">Add task</button></form>
+ <form class="taskform" id="taskForm" novalidate><input class="field" id="taskInput" placeholder="Describe a project task" maxlength="180"><select class="field" id="taskProject" aria-label="Task project"><option>ZesaTracker</option><option>ZimMarket</option><option>Command Centre</option><option>Zim Price Watch</option><option>STG Business Manager</option><option>BrandBoost</option></select><button class="btn primary" type="submit">Add task</button></form>
  <p id="taskFeedback" class="sub" role="status" aria-live="polite">Choose a project, describe the task and tap Add task to save it.</p>
  <div class="tasklist" id="taskList"></div>
  </section>
- <section class="card span-6" id="projects"><div class="cardhead"><h3>Three-project launchpad</h3><span class="status">3 projects</span></div><div class="links">
+ <section class="card span-6" id="projects"><div class="cardhead"><h3>Six-workstream launchpad</h3><span class="status">6 workstreams</span></div><div class="links">
  <a class="linktile" href="https://zesatracker.vercel.app/" target="_blank" rel="noopener"><span class="linkicon">⚡</span><span><strong>ZesaTracker production</strong><small>Website, solar planner and reports</small></span></a>
  <a class="linktile" href="https://github.com/shepherdgumbo/zesatracker/actions/workflows/build-zesatracker-android-apk.yml" target="_blank" rel="noopener"><span class="linkicon">APK</span><span><strong>ZesaTracker Android build</strong><small>Open latest debug APK build</small></span></a>
  <a class="linktile" href="https://zimmarket-expo.vercel.app/" target="_blank" rel="noopener"><span class="linkicon">ZM</span><span><strong>ZimMarket production</strong><small>Zimbabwe marketplace</small></span></a>
  <a class="linktile" href="https://github.com/shepherdgumbo/Shepherd-/actions/workflows/build-android-apk.yml" target="_blank" rel="noopener"><span class="linkicon">APK</span><span><strong>ZimMarket Android build</strong><small>Open latest standalone APK build</small></span></a>
+ <a class="linktile" href="https://zim-price-watch.vercel.app/" target="_blank" rel="noopener"><span class="linkicon">PW</span><span><strong>Zim Price Watch</strong><small>Product price discovery and comparisons</small></span></a>
+ <a class="linktile" href="https://github.com/shepherdgumbo/zim-price-watch/actions" target="_blank" rel="noopener"><span class="linkicon">✓</span><span><strong>Price Watch build checks</strong><small>Private repository Actions</small></span></a>
+ <a class="linktile" href="https://stg-business-manager.vercel.app/" target="_blank" rel="noopener"><span class="linkicon">BM</span><span><strong>STG Business Manager</strong><small>Inventory, sales and expenses · Firebase setup pending</small></span></a>
+ <a class="linktile" href="https://github.com/shepherdgumbo/stg-business-manager/actions" target="_blank" rel="noopener"><span class="linkicon">✓</span><span><strong>Business Manager build checks</strong><small>CI and deployment history</small></span></a>
+ <a class="linktile" href="https://shepherdgumbo.github.io/stg-command-centre-/brandboost-lead-desk/" target="_blank" rel="noopener"><span class="linkicon">BB</span><span><strong>BrandBoost Lead Desk</strong><small>Harare prospect and follow-up tracker</small></span></a>
  <a class="linktile" href="https://shepherdgumbo.github.io/stg-command-centre-/" target="_blank" rel="noopener"><span class="linkicon">STG</span><span><strong>Command Centre</strong><small>Open this operations dashboard</small></span></a>
  <a class="linktile" href="https://github.com/shepherdgumbo/stg-command-centre-/actions" target="_blank" rel="noopener"><span class="linkicon">✓</span><span><strong>Dashboard automation</strong><small>Scheduled health and sync runs</small></span></a>
  </div></section><section class="card span-6" id="checklist"><div class="cardhead"><h3>Post-deployment check</h3><span class="status neutral">Checklist</span></div><div class="sub" style="margin-bottom:12px">Use after every code change or deployment.</div><div class="tasklist" id="checks">
- <label class="task"><input type="checkbox"><span class="taskbody"><span class="taskname">Open all three live websites on mobile</span><span class="tag">Responsive layout and loading</span></span></label>
+ <label class="task"><input type="checkbox"><span class="taskbody"><span class="taskname">Open all six app websites on mobile</span><span class="tag">Responsive layout and loading</span></span></label>
  <label class="task"><input type="checkbox"><span class="taskbody"><span class="taskname">Test navigation, buttons and forms in both apps</span><span class="tag">Main user journeys</span></span></label>
  <label class="task"><input type="checkbox"><span class="taskbody"><span class="taskname">Check changed features and existing features</span><span class="tag">Avoid regressions</span></span></label>
  <label class="task"><input type="checkbox"><span class="taskbody"><span class="taskname">Review build/deploy result and errors</span><span class="tag">Vercel deployment and GitHub Actions checks</span></span></label>
  <label class="task"><input type="checkbox"><span class="taskbody"><span class="taskname">Confirm no demo or invented live data</span><span class="tag">Never invent live outages or fault reports</span></span></label>
  </div><button class="smallbtn" onclick="resetChecks()">Reset checklist</button></section>
  <section class="card span-12"><div class="cardhead"><h3>Multi-project monitoring</h3><span class="status manual">Automatic checks</span></div><div class="grid">
- <div class="span-4"><strong>Websites and APIs</strong><div class="sub">The sync job checks ZesaTracker and its health/reports APIs, ZimMarket's website and this dashboard twice daily.</div></div>
- <div class="span-4"><strong>GitHub workflow checks</strong><div class="sub">Public repositories are checked without a token. The private ZesaTracker repository needs a read-only GH_READ_TOKEN Actions secret for workflow details.</div></div>
+ <div class="span-4"><strong>Websites and APIs</strong><div class="sub">The sync job checks all six configured app websites plus ZesaTracker health/reports APIs twice daily.</div></div>
+ <div class="span-4"><strong>GitHub workflow checks</strong><div class="sub">Public repositories are checked without a token. The private ZesaTracker, Zim Price Watch and STG Business Manager repositories need one read-only GH_READ_TOKEN Actions secret for workflow details.</div></div>
  <div class="span-4"><strong>Feature verification</strong><div class="sub">Manually test ZesaTracker's assistant and reports, ZimMarket customer/seller/admin flows and the dashboard on a real phone. HTTP success alone does not prove these features work.</div></div>
  </div></section>
 </div>
@@ -93,14 +101,17 @@ const KEY='stg-command-centre-projects-v1';
 const LEGACY_KEYS=['stg-command-centre-zesa-v1','stg-command-centre-v1'];
 const CHECK_KEY='stg-command-centre-projects-checks-v1';
 const OLD_CHECK_KEY='stg-command-centre-zesa-checks-v1';
-const PROJECTS=['ZesaTracker','ZimMarket','Command Centre'];
+const PROJECTS=['ZesaTracker','ZimMarket','Command Centre','Zim Price Watch','STG Business Manager','BrandBoost'];
 const defaults=[
  {text:'Install and test the ZesaTracker Android companion',project:'ZesaTracker',done:false},
  {text:'Confirm ZesaTracker assistant mode and persistent report storage',project:'ZesaTracker',done:false},
  {text:'Test ZimMarket customer registration and sign-in on Android',project:'ZimMarket',done:false},
  {text:'Verify seller submission and admin approval before launch',project:'ZimMarket',done:false},
  {text:'Compare live Firebase rules before any production rules deployment',project:'ZimMarket',done:false},
- {text:'Confirm all three website checks are current',project:'Command Centre',done:false}
+ {text:'Configure and verify separate Firebase services for STG Business Manager',project:'STG Business Manager',done:false},
+ {text:'Complete backend and moderation readiness gates for Zim Price Watch',project:'Zim Price Watch',done:false},
+ {text:'Verify BrandBoost real-prospect tracking and local backup workflow',project:'BrandBoost',done:false},
+ {text:'Confirm all six website checks are current',project:'Command Centre',done:false}
 ];
 let data={tasks:defaults};
 try{
