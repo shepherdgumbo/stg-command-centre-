@@ -28,6 +28,24 @@
       "name": "STG Command Centre",
       "url": "https://shepherdgumbo.github.io/stg-command-centre-/",
       "checks": []
+    },
+    {
+      "id": "zim-price-watch",
+      "name": "Zim Price Watch",
+      "url": "https://zim-price-watch.vercel.app/",
+      "checks": []
+    },
+    {
+      "id": "stg-business-manager",
+      "name": "STG Business Manager",
+      "url": "https://stg-business-manager.vercel.app/",
+      "checks": []
+    },
+    {
+      "id": "brandboost",
+      "name": "BrandBoost Lead Desk",
+      "url": "https://shepherdgumbo.github.io/stg-command-centre-/brandboost-lead-desk/",
+      "checks": []
     }
   ],
   "repos": [
@@ -43,8 +61,18 @@
     },
     {
       "id": "command-centre",
-      "name": "Command Centre",
+      "name": "STG Command Centre (includes BrandBoost Lead Desk)",
       "repo": "shepherdgumbo/stg-command-centre-"
+    },
+    {
+      "id": "zim-price-watch",
+      "name": "Zim Price Watch",
+      "repo": "shepherdgumbo/zim-price-watch"
+    },
+    {
+      "id": "stg-business-manager",
+      "name": "STG Business Manager",
+      "repo": "shepherdgumbo/stg-business-manager"
     }
   ]
 }
