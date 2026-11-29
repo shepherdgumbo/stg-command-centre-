@@ -68,10 +68,11 @@
     const repos = status?.repos || [];
     root.append(el("ul", {}, repos.map(item => {
       const run = item.latestRun;
-      const label = run ? (run.status === "completed" ? (run.conclusion || "completed") : run.status) : (item.error ? "Access needed" : "No workflow run");
+      const label = run ? (run.status === "completed" ? (run.conclusion || "completed") : run.status) : (item.needsToken ? "Connected report" : (item.error ? "Check failed" : "No workflow run"));
       const children = [el("div", { class: "ccs-row" }, el("strong", { text: item.repo }), el("span", { class: run?.conclusion === "failure" || item.error ? "ccs-bad" : "", text: label }))];
       if (run) children.push(el("small", { text: (run.name || "Workflow") + " · updated " + ago(run.updated_at) }));
-      else if (item.error) children.push(el("small", { text: "Add the GH_READ_TOKEN Actions secret with read-only access to this private repository." }));
+      else if (item.needsToken) children.push(el("small", { text: "Private workflow details are checked by the connected STG Project Operations Manager daily." }));
+      else if (item.error) children.push(el("small", { text: "Open the repository Actions page to review the monitoring error." }));
       return el("li", {}, ...children);
     })));
   }
