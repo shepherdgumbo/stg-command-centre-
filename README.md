@@ -1,36 +1,38 @@
 # STG Command Centre
 
-A mobile-friendly operations dashboard for three projects: **ZesaTracker**, **ZimMarket**, and the Command Centre itself.
+A mobile-friendly operations dashboard for six workstreams: **ZesaTracker**, **ZimMarket**, **Zim Price Watch**, **STG Business Manager**, **BrandBoost Lead Desk**, and the Command Centre itself.
 
 **Live dashboard:** https://shepherdgumbo.github.io/stg-command-centre/
 
 ## What it does
 
-- Checks the ZesaTracker website and its health and community-reports API endpoints.
-- Checks the ZimMarket production website.
-- Checks the Command Centre's own published website.
+- Checks the production websites for ZesaTracker, ZimMarket, Zim Price Watch, STG Business Manager, BrandBoost Lead Desk and the Command Centre.
+- Checks ZesaTracker's health and community-reports API endpoints.
 - Reads the latest GitHub Actions workflow result for each configured repository when repository access permits.
 - Generates follow-up tasks when websites, APIs or repository checks fail.
-- Lets you add, categorize, complete and delete tasks for all three projects.
+- Lets you add, categorize, complete and delete tasks for all six workstreams.
 - Keeps tasks and the post-deployment checklist in this browser on this device.
 - Exports and imports a JSON backup.
 - Provides an installable offline app shell where supported.
 
 ## Projects
 
-| Project | Production | Source |
+| Workstream | Production | Source |
 |---|---|---|
 | ZesaTracker | https://zesatracker.vercel.app/ | https://github.com/shepherdgumbo/zesatracker |
 | ZimMarket | https://zimmarket-expo.vercel.app/ | https://github.com/shepherdgumbo/Shepherd- |
+| Zim Price Watch | https://zim-price-watch.vercel.app/ | https://github.com/shepherdgumbo/zim-price-watch |
+| STG Business Manager | https://stg-business-manager.vercel.app/ | https://github.com/shepherdgumbo/stg-business-manager |
+| BrandBoost Lead Desk | https://shepherdgumbo.github.io/stg-command-centre-/brandboost-lead-desk/ | https://github.com/shepherdgumbo/stg-command-centre-/tree/main/brandboost-lead-desk |
 | STG Command Centre | https://shepherdgumbo.github.io/stg-command-centre-/ | https://github.com/shepherdgumbo/stg-command-centre- |
 
 ## Automated monitoring
 
 The sync workflow runs twice daily at **06:00 and 18:00 UTC** (08:00 and 20:00 Zimbabwe time), and can be started manually. It updates `data/status.json` and `data/auto-tasks.json`.
 
-Public GitHub repositories can be checked without a personal token. The ZesaTracker repository is private and therefore needs a fine-grained, read-only GitHub token in the Command Centre repository's Actions secrets under the name `GH_READ_TOKEN` to inspect its Actions runs. Do not place a token in website files, task data, or browser storage. Without that secret, the dashboard still checks the public websites and repositories and reports that private-repository access is missing.
+Public GitHub repositories can be checked without a personal token. The private repositories for ZesaTracker, Zim Price Watch and STG Business Manager need one fine-grained, read-only GitHub token in the Command Centre repository's Actions secrets under the name `GH_READ_TOKEN` to inspect their Actions runs. Grant it read-only access to Actions and repository metadata for those three repositories only. Do not place a token in website files, task data, or browser storage. Do not place a token in website files, task data, or browser storage. Without that secret, the dashboard still checks the public websites and repositories and reports that private-repository access is missing.
 
-The monitoring job checks HTTP responses and the latest available repository workflow. A responding URL is not proof that every feature works. Workflow data can also be stale if a scheduled sync has not run recently.
+The monitoring job checks HTTP responses and the latest available repository workflow across the configured workstreams. A responding URL is not proof that every feature works. Workflow data can also be stale if a scheduled sync has not run recently.
 
 ## Hosting
 
