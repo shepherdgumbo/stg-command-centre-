@@ -76,15 +76,13 @@ for (const site of sites) {
 }
 for (const item of repos) {
   if (item?.latestRun?.conclusion === "failure") tasks.push({ id: "build-failed-" + item.repo, tag: "Build", title: "Latest workflow run failed for " + item.repo, link: "https://github.com/" + item.repo + "/actions" });
-  if (item?.error) tasks.push({
-    id: (item.needsToken ? "repo-access-" : "repo-check-") + item.repo,
+  // Private repositories without a dashboard token are still reviewed by the
+  // connected STG Project Operations Manager. Avoid creating a manual token task.
+  if (item?.error && !item.needsToken) tasks.push({
+    id: "repo-check-" + item.repo,
     tag: "GitHub",
-    title: item.needsToken
-      ? "Add read-only GitHub access for the private " + item.name + " repository"
-      : "Review GitHub workflow monitoring for " + item.name,
-    link: item.needsToken
-      ? "https://github.com/shepherdgumbo/stg-command-centre-/settings/secrets/actions"
-      : "https://github.com/" + item.repo + "/actions"
+    title: "Review GitHub workflow monitoring for " + item.name,
+    link: "https://github.com/" + item.repo + "/actions"
   });
 }
 
