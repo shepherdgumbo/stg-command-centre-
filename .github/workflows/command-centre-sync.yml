@@ -29,11 +29,11 @@ jobs:
           node --input-type=module <<'NODE'
           import fs from "node:fs";
           const config = JSON.parse(fs.readFileSync("command-centre.config.json", "utf8"));
-          if (!Array.isArray(config.sites) || config.sites.length !== 3) {
-            throw new Error("Expected exactly three monitored production websites.");
+          if (!Array.isArray(config.sites) || config.sites.length < 6) {
+            throw new Error("Expected at least six monitored app websites.");
           }
-          if (!Array.isArray(config.repos) || config.repos.length !== 3) {
-            throw new Error("Expected exactly three monitored GitHub repositories.");
+          if (!Array.isArray(config.repos) || config.repos.length < 5) {
+            throw new Error("Expected at least five monitored GitHub repositories.");
           }
           for (const site of config.sites) new URL(site.url);
           for (const item of config.repos) {
@@ -41,9 +41,9 @@ jobs:
               throw new Error("Invalid GitHub repository name: " + item.repo);
             }
           }
-          console.log("Three websites and three repositories configured.");
+          console.log(`${config.sites.length} app websites and ${config.repos.length} repositories configured.`);
           NODE
-      - name: Run three-project sync
+      - name: Run multi-project sync
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_READ_TOKEN: ${{ secrets.GH_READ_TOKEN }}
@@ -53,5 +53,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/status.json data/auto-tasks.json
-          git diff --cached --quiet || git commit -m "chore: update ZesaTracker status"
+          git diff --cached --quiet || git commit -m "chore: refresh multi-project status"
           git push
