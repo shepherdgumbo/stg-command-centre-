@@ -89,7 +89,7 @@
  </div><button class="smallbtn" onclick="resetChecks()">Reset checklist</button></section>
  <section class="card span-12"><div class="cardhead"><h3>Multi-project monitoring</h3><span class="status manual">Automatic checks</span></div><div class="grid">
  <div class="span-4"><strong>Websites and APIs</strong><div class="sub">The sync job checks all six configured app websites plus ZesaTracker health/reports APIs twice daily.</div></div>
- <div class="span-4"><strong>GitHub workflow checks</strong><div class="sub">Public repositories are checked without a token. The private ZesaTracker, Zim Price Watch and STG Business Manager repositories need one read-only GH_READ_TOKEN Actions secret for workflow details.</div></div>
+ <div class="span-4"><strong>GitHub workflow checks</strong><div class="sub">Public repositories are checked by the scheduled sync. Private repository workflow details are checked by the connected STG Project Operations Manager daily; no token is stored in the website.</div></div>
  <div class="span-4"><strong>Feature verification</strong><div class="sub">Manually test ZesaTracker's assistant and reports, ZimMarket customer/seller/admin flows and the dashboard on a real phone. HTTP success alone does not prove these features work.</div></div>
  </div></section>
 </div>
