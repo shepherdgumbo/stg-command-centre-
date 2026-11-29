@@ -33,7 +33,13 @@
       "id": "zim-price-watch",
       "name": "Zim Price Watch",
       "url": "https://zim-price-watch.vercel.app/",
-      "checks": []
+      "checks": [
+        {
+          "id": "health",
+          "name": "API Health",
+          "url": "https://zim-price-watch.vercel.app/api/health"
+        }
+      ]
     },
     {
       "id": "stg-business-manager",
