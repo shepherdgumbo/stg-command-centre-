@@ -2,7 +2,7 @@
 
 A mobile-friendly operations dashboard for six workstreams: **ZesaTracker**, **ZimMarket**, **Zim Price Watch**, **STG Business Manager**, **BrandBoost Lead Desk**, and the Command Centre itself.
 
-**Live dashboard:** https://shepherdgumbo.github.io/stg-command-centre/
+**Live dashboard:** https://shepherdgumbo.github.io/stg-command-centre-/
 
 ## What it does
 
