@@ -1,0 +1,39 @@
+name: AWS Agentic Ops Checks
+
+on:
+  push:
+    branches:
+      - feature/aws-agentic-ops
+    paths:
+      - "aws-agentic-ops/**"
+      - ".github/workflows/aws-agentic-ops-checks.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "aws-agentic-ops/**"
+      - ".github/workflows/aws-agentic-ops-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-agent:
+    name: Validate agent source and guardrail tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check JavaScript syntax
+        run: node --check aws-agentic-ops/agent/index.mjs
+
+      - name: Run built-in tests
+        working-directory: aws-agentic-ops/agent
+        run: npm test
