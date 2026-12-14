@@ -1,0 +1,226 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: STG Agentic Operations Assistant - bounded serverless agent for STG Command Centre
+
+Parameters:
+  BedrockModelId:
+    Type: String
+    Default: global.anthropic.claude-haiku-5-5
+    Description: Amazon Bedrock model or inference profile ID. Default uses global cross-Region inference.
+  NotificationEmail:
+    Type: String
+    Default: ''
+    Description: Optional email to subscribe to the SNS notifications topic. The recipient must confirm the subscription.
+
+Conditions:
+  HasNotificationEmail: !Not [!Equals [!Ref NotificationEmail, '']]
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Architectures:
+      - arm64
+    MemorySize: 512
+    Environment:
+      Variables:
+        BEDROCK_MODEL_ID: !Ref BedrockModelId
+
+Resources:
+  AgentApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      Name: stg-agentic-ops-api
+      StageName: v1
+      Auth:
+        ApiKeyRequired: true
+        UsagePlan:
+          CreateUsagePlan: PER_API
+          Description: Bounded internal usage plan for the STG operations agent
+          Quota:
+            Limit: 1000
+            Period: MONTH
+          Throttle:
+            RateLimit: 1
+            BurstLimit: 3
+
+  AgentFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: stg-agentic-ops-agent
+      CodeUri: agent/
+      Handler: index.handler
+      Timeout: 28
+      ReservedConcurrentExecutions: 2
+      Environment:
+        Variables:
+          SESSIONS_TABLE: !Ref SessionsTable
+          TASKS_TABLE: !Ref TasksTable
+          KNOWLEDGE_BUCKET: !Ref KnowledgeBucket
+          WORK_QUEUE_URL: !Ref WorkQueue
+          PROJECTS_JSON: |
+            {
+              "ZesaTracker": "https://zesatracker.vercel.app/api/health",
+              "ZimMarket": "https://zimmarket-expo.vercel.app/",
+              "Zim Price Watch": "https://zim-price-watch.vercel.app/",
+              "STG Business Manager": "https://stg-business-manager.vercel.app/",
+              "BrandBoost Lead Desk": "https://shepherdgumbo.github.io/stg-command-centre-/brandboost-lead-desk/",
+              "STG Command Centre": "https://shepherdgumbo.github.io/stg-command-centre-/"
+            }
+          MAX_AGENT_STEPS: '4'
+          MAX_OUTPUT_TOKENS: '1000'
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref SessionsTable
+        - DynamoDBCrudPolicy:
+            TableName: !Ref TasksTable
+        - S3CrudPolicy:
+            BucketName: !Ref KnowledgeBucket
+        - SQSSendMessagePolicy:
+            QueueName: !GetAtt WorkQueue.QueueName
+        - Statement:
+            - Sid: InvokeConfiguredBedrockInferenceProfile
+              Effect: Allow
+              Action:
+                - bedrock:InvokeModel
+              Resource:
+                - !Sub arn:${AWS::Partition}:bedrock:*::foundation-model/*
+                - !Sub arn:${AWS::Partition}:bedrock:*:${AWS::AccountId}:inference-profile/*
+      Events:
+        AgentPost:
+          Type: Api
+          Properties:
+            RestApiId: !Ref AgentApi
+            Path: /agent
+            Method: post
+        HealthGet:
+          Type: Api
+          Properties:
+            RestApiId: !Ref AgentApi
+            Path: /health
+            Method: get
+
+  AgentWorkerFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: stg-agentic-ops-worker
+      CodeUri: agent/
+      Handler: index.workerHandler
+      Timeout: 20
+      Environment:
+        Variables:
+          NOTIFICATIONS_TOPIC_ARN: !Ref NotificationsTopic
+      Policies:
+        - SQSPollerPolicy:
+            QueueName: !GetAtt WorkQueue.QueueName
+        - SNSPublishMessagePolicy:
+            TopicName: !GetAtt NotificationsTopic.TopicName
+      Events:
+        WorkQueueEvent:
+          Type: SQS
+          Properties:
+            Queue: !GetAtt WorkQueue.Arn
+            BatchSize: 5
+
+  SessionsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: stg-agentic-ops-sessions
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: sessionId
+          AttributeType: S
+      KeySchema:
+        - AttributeName: sessionId
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+      SSESpecification:
+        SSEEnabled: true
+
+  TasksTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: stg-agentic-ops-tasks
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: taskId
+          AttributeType: S
+        - AttributeName: status
+          AttributeType: S
+        - AttributeName: createdAt
+          AttributeType: S
+      KeySchema:
+        - AttributeName: taskId
+          KeyType: HASH
+      GlobalSecondaryIndexes:
+        - IndexName: status-createdAt-index
+          KeySchema:
+            - AttributeName: status
+              KeyType: HASH
+            - AttributeName: createdAt
+              KeyType: RANGE
+          Projection:
+            ProjectionType: ALL
+      SSESpecification:
+        SSEEnabled: true
+
+  KnowledgeBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      VersioningConfiguration:
+        Status: Enabled
+
+  DeadLetterQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      MessageRetentionPeriod: 1209600
+
+  WorkQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      VisibilityTimeout: 120
+      MessageRetentionPeriod: 1209600
+      RedrivePolicy:
+        deadLetterTargetArn: !GetAtt DeadLetterQueue.Arn
+        maxReceiveCount: 3
+
+  NotificationsTopic:
+    Type: AWS::SNS::Topic
+    Properties:
+      TopicName: stg-agentic-ops-notifications
+      DisplayName: STG Agentic Operations notifications
+
+  NotificationEmailSubscription:
+    Type: AWS::SNS::Subscription
+    Condition: HasNotificationEmail
+    Properties:
+      TopicArn: !Ref NotificationsTopic
+      Protocol: email
+      Endpoint: !Ref NotificationEmail
+
+Outputs:
+  AgentApiUrl:
+    Description: API base URL. Include /agent or /health.
+    Value: !Sub https://${AgentApi}.execute-api.${AWS::Region}.amazonaws.com/v1
+  SessionsTableName:
+    Value: !Ref SessionsTable
+  TasksTableName:
+    Value: !Ref TasksTable
+  KnowledgeBucketName:
+    Value: !Ref KnowledgeBucket
+  WorkQueueUrl:
+    Value: !Ref WorkQueue
+  NotificationsTopicArn:
+    Value: !Ref NotificationsTopic
