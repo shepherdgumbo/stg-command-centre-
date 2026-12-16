@@ -1,11 +1,4 @@
 {
-  "updatedAt": "2026-12-16T08:24:57.299Z",
-  "tasks": [
-    {
-      "id": "site-down-command-centre",
-      "tag": "Site",
-      "title": "STG Command Centre website is not responding",
-      "link": "https://shepherdgumbo.github.io/stg-command-centre-/"
-    }
-  ]
+  "updatedAt": "2026-12-16T16:45:54.066Z",
+  "tasks": []
 }
