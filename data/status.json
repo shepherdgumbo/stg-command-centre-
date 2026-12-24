@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T13:21:24.321Z",
+  "updatedAt": "2026-12-24T22:37:33.108Z",
   "sites": [
     {
       "id": "zesatracker",
@@ -7,19 +7,19 @@
       "url": "https://zesatracker.vercel.app/",
       "up": true,
       "status": 200,
-      "checkedAt": "2026-12-24T13:21:24.321Z",
+      "checkedAt": "2026-12-24T22:37:33.108Z",
       "endpoints": [
         {
           "url": "https://zesatracker.vercel.app/api/health",
           "up": true,
           "status": 200,
-          "checkedAt": "2026-12-24T13:21:24.321Z"
+          "checkedAt": "2026-12-24T22:37:33.108Z"
         },
         {
           "url": "https://zesatracker.vercel.app/api/reports",
           "up": true,
           "status": 200,
-          "checkedAt": "2026-12-24T13:21:24.321Z"
+          "checkedAt": "2026-12-24T22:37:33.108Z"
         }
       ]
     },
@@ -29,7 +29,7 @@
       "url": "https://zimmarket-expo.vercel.app/",
       "up": true,
       "status": 200,
-      "checkedAt": "2026-12-24T13:21:24.321Z",
+      "checkedAt": "2026-12-24T22:37:33.108Z",
       "endpoints": []
     },
     {
@@ -38,7 +38,7 @@
       "url": "https://shepherdgumbo.github.io/stg-command-centre-/",
       "up": true,
       "status": 200,
-      "checkedAt": "2026-12-24T13:21:24.321Z",
+      "checkedAt": "2026-12-24T22:37:33.108Z",
       "endpoints": []
     },
     {
@@ -47,13 +47,13 @@
       "url": "https://zim-price-watch.vercel.app/",
       "up": true,
       "status": 200,
-      "checkedAt": "2026-12-24T13:21:24.321Z",
+      "checkedAt": "2026-12-24T22:37:33.108Z",
       "endpoints": [
         {
           "url": "https://zim-price-watch.vercel.app/api/health",
           "up": true,
           "status": 200,
-          "checkedAt": "2026-12-24T13:21:24.321Z"
+          "checkedAt": "2026-12-24T22:37:33.108Z"
         }
       ]
     },
@@ -63,7 +63,7 @@
       "url": "https://stg-business-manager.vercel.app/",
       "up": true,
       "status": 200,
-      "checkedAt": "2026-12-24T13:21:24.321Z",
+      "checkedAt": "2026-12-24T22:37:33.108Z",
       "endpoints": []
     },
     {
@@ -72,7 +72,7 @@
       "url": "https://shepherdgumbo.github.io/stg-command-centre-/brandboost-lead-desk/",
       "up": true,
       "status": 200,
-      "checkedAt": "2026-12-24T13:21:24.321Z",
+      "checkedAt": "2026-12-24T22:37:33.108Z",
       "endpoints": []
     }
   ],
@@ -82,7 +82,7 @@
       "name": "ZesaTracker",
       "needsToken": true,
       "error": "Private repository read access needs the GH_READ_TOKEN Actions secret.",
-      "checkedAt": "2026-12-24T13:21:24.321Z"
+      "checkedAt": "2026-12-24T22:37:33.108Z"
     },
     {
       "repo": "shepherdgumbo/Shepherd-",
@@ -313,7 +313,7 @@
           "deployments_url": "https://api.github.com/repos/shepherdgumbo/Shepherd-/deployments"
         }
       },
-      "checkedAt": "2026-12-24T13:21:24.321Z"
+      "checkedAt": "2026-12-24T22:37:33.108Z"
     },
     {
       "repo": "shepherdgumbo/stg-command-centre-",
@@ -321,25 +321,25 @@
       "private": false,
       "defaultBranch": "main",
       "latestRun": {
-        "id": 51593629203,
+        "id": 51679609845,
         "name": "Command Centre sync",
-        "node_id": "WFR_kwLOVCqtYs8AAAAMAzhOEw",
+        "node_id": "WFR_kwLOVCqtYs8AAAAMCFhD9Q",
         "head_branch": "main",
-        "head_sha": "3f2667631b7ba0fcb3359dd619e001f46bbe6b92",
+        "head_sha": "6a5970bf34f352c31ffc7a2e9ff75e0ebf86aa35",
         "path": ".github/workflows/command-centre-sync.yml",
         "display_title": "Command Centre sync",
-        "run_number": 156,
+        "run_number": 157,
         "event": "schedule",
         "status": "in_progress",
         "conclusion": null,
         "workflow_id": 386788891,
-        "check_suite_id": 139418013525,
-        "check_suite_node_id": "CS_kwDOVCqtYs8AAAAgdfYPVQ",
-        "url": "https://api.github.com/repos/shepherdgumbo/stg-command-centre-/actions/runs/51593629203",
-        "html_url": "https://github.com/shepherdgumbo/stg-command-centre-/actions/runs/51593629203",
+        "check_suite_id": 139661942777,
+        "check_suite_node_id": "CS_kwDOVCqtYs8AAAAghIAf-Q",
+        "url": "https://api.github.com/repos/shepherdgumbo/stg-command-centre-/actions/runs/51679609845",
+        "html_url": "https://github.com/shepherdgumbo/stg-command-centre-/actions/runs/51679609845",
         "pull_requests": [],
-        "created_at": "2026-12-24T13:21:11Z",
-        "updated_at": "2026-12-24T13:21:18Z",
+        "created_at": "2026-12-24T22:37:20Z",
+        "updated_at": "2026-12-24T22:37:28Z",
         "actor": {
           "login": "shepherdgumbo",
           "id": 315392994,
@@ -363,7 +363,7 @@
         },
         "run_attempt": 1,
         "referenced_workflows": [],
-        "run_started_at": "2026-12-24T13:21:11Z",
+        "run_started_at": "2026-12-24T22:37:20Z",
         "triggering_actor": {
           "login": "shepherdgumbo",
           "id": 315392994,
@@ -385,19 +385,19 @@
           "user_view_type": "public",
           "site_admin": false
         },
-        "jobs_url": "https://api.github.com/repos/shepherdgumbo/stg-command-centre-/actions/runs/51593629203/jobs",
-        "logs_url": "https://api.github.com/repos/shepherdgumbo/stg-command-centre-/actions/runs/51593629203/logs",
-        "check_suite_url": "https://api.github.com/repos/shepherdgumbo/stg-command-centre-/check-suites/139418013525",
-        "artifacts_url": "https://api.github.com/repos/shepherdgumbo/stg-command-centre-/actions/runs/51593629203/artifacts",
-        "cancel_url": "https://api.github.com/repos/shepherdgumbo/stg-command-centre-/actions/runs/51593629203/cancel",
-        "rerun_url": "https://api.github.com/repos/shepherdgumbo/stg-command-centre-/actions/runs/51593629203/rerun",
+        "jobs_url": "https://api.github.com/repos/shepherdgumbo/stg-command-centre-/actions/runs/51679609845/jobs",
+        "logs_url": "https://api.github.com/repos/shepherdgumbo/stg-command-centre-/actions/runs/51679609845/logs",
+        "check_suite_url": "https://api.github.com/repos/shepherdgumbo/stg-command-centre-/check-suites/139661942777",
+        "artifacts_url": "https://api.github.com/repos/shepherdgumbo/stg-command-centre-/actions/runs/51679609845/artifacts",
+        "cancel_url": "https://api.github.com/repos/shepherdgumbo/stg-command-centre-/actions/runs/51679609845/cancel",
+        "rerun_url": "https://api.github.com/repos/shepherdgumbo/stg-command-centre-/actions/runs/51679609845/rerun",
         "previous_attempt_url": null,
         "workflow_url": "https://api.github.com/repos/shepherdgumbo/stg-command-centre-/actions/workflows/386788891",
         "head_commit": {
-          "id": "3f2667631b7ba0fcb3359dd619e001f46bbe6b92",
-          "tree_id": "386671d42e9d9bab632fc82948da56bd1c1c581c",
+          "id": "6a5970bf34f352c31ffc7a2e9ff75e0ebf86aa35",
+          "tree_id": "e38cc0d1320021a7ceb71af5510a49a8030a727f",
           "message": "chore: refresh multi-project status",
-          "timestamp": "2026-12-23T22:42:38Z",
+          "timestamp": "2026-12-24T13:21:26Z",
           "author": {
             "name": "github-actions[bot]",
             "email": "41898282+github-actions[bot]@users.noreply.github.com"
@@ -544,21 +544,21 @@
           "deployments_url": "https://api.github.com/repos/shepherdgumbo/stg-command-centre-/deployments"
         }
       },
-      "checkedAt": "2026-12-24T13:21:24.321Z"
+      "checkedAt": "2026-12-24T22:37:33.108Z"
     },
     {
       "repo": "shepherdgumbo/zim-price-watch",
       "name": "Zim Price Watch",
       "needsToken": true,
       "error": "Private repository read access needs the GH_READ_TOKEN Actions secret.",
-      "checkedAt": "2026-12-24T13:21:24.321Z"
+      "checkedAt": "2026-12-24T22:37:33.108Z"
     },
     {
       "repo": "shepherdgumbo/stg-business-manager",
       "name": "STG Business Manager",
       "needsToken": true,
       "error": "Private repository read access needs the GH_READ_TOKEN Actions secret.",
-      "checkedAt": "2026-12-24T13:21:24.321Z"
+      "checkedAt": "2026-12-24T22:37:33.108Z"
     }
   ]
 }
